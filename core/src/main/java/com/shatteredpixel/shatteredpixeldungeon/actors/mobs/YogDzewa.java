@@ -405,7 +405,7 @@ public class YogDzewa extends Mob {
 			sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "invulnerable"));
 
 			addFist((YogFist)Reflection.newInstance(fistSummons.remove(0)));
-			addFist((YogFist)Reflection.newInstance(fistSummons.remove(0)));
+			addFist((YogFist)Reflection.newInstance(challengeSummons.remove(0)));
 
 /*			if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)){
 				addFist((YogFist)Reflection.newInstance(challengeSummons.remove(0)));
