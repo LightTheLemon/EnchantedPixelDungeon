@@ -78,14 +78,6 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		} else if (item instanceof MissileWeapon){
 			return item.getClass() != Dart.class;
 
-		//all regular or exotic potions. No brews or elixirs
-		} else if (item instanceof Potion){
-			return !(item instanceof Elixir || item instanceof Brew);
-
-		//all regular or exotic scrolls, except itself (unless un-ided, in which case it was already consumed)
-		} else if (item instanceof Scroll) {
-			return item != this || item.quantity() > 1 || identifiedByUse;
-
 		//all non-unique artifacts (no holy tome or cloak of shadows, basically)
 		} else if (item instanceof Artifact) {
 			return !item.unique;

@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfConservation;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.ranged.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
@@ -115,7 +116,7 @@ public class PotionOfStrength extends Potion {
 		@Override
 		public boolean itemSelectable(Item item) {
 			return
-					(item instanceof Weapon && !(item instanceof SpiritBow))
+					(item instanceof Weapon && !(item instanceof SpiritBow) && !(item instanceof MissileWeapon))
 							|| (item instanceof Armor);
 		}
 
@@ -156,6 +157,14 @@ public class PotionOfStrength extends Potion {
 				Sample.INSTANCE.play( Assets.Sounds.DRINK );
 				curUser.sprite.operate(curUser.pos);
 				curUser.spendAndNext(1f);
+
+				for (Item curItem : curUser.belongings.backpack.items) {
+					if (curItem instanceof MissileWeapon) {
+						if (((MissileWeapon) curItem).STRReq(curItem.level()) > Dungeon.hero.STR) {
+							((MissileWeapon) curItem).masteryPotionBonus++;
+						}
+					}
+				}
 
 				if (!identifiedByUse) {
 					curItem.detach(curUser.belongings.backpack);

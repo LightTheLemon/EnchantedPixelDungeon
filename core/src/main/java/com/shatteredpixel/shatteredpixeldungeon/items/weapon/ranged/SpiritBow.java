@@ -285,8 +285,6 @@ public class SpiritBow extends RangedWeapon {
 		
 		@Override
 		public float accuracyFactor(Char owner, Char target) {
-			System.out.println("super.accuracyFactor(owner, target); in SpiritBow" + super.accuracyFactor(owner, target));
-			System.out.println("SpiritBow.this.accuracyFactor(owner, target); in SpiritBow" + SpiritBow.this.accuracyFactor(owner, target));
 			if (sniperSpecial && SpiritBow.this.augment == Augment.DAMAGE){
 				return Float.POSITIVE_INFINITY;
 			} else {
