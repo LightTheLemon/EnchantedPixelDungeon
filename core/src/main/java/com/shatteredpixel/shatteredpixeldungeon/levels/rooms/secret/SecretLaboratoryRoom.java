@@ -80,7 +80,7 @@ public class SecretLaboratoryRoom extends SecretRoom {
 		do {
 			pos = level.pointToCell(random());
 		} while (level.map[pos] != Terrain.EMPTY_SP || level.heaps.get( pos ) != null);
-		level.drop( new EnergyCrystal().quantity(Random.IntRange(4, 6)), pos );
+		level.drop( new EnergyCrystal().quantity(Random.IntRange(3, 5)), pos );
 
 		int amt = Random.Int(2, (4 + Dungeon.depth / 5));
 		Item ingredient = Random.Float() < 0.5f ? new EmptyBottle() : new BlankScroll();

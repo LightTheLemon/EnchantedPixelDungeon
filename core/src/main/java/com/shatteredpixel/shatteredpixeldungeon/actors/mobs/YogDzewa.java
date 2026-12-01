@@ -407,10 +407,6 @@ public class YogDzewa extends Mob {
 			addFist((YogFist)Reflection.newInstance(fistSummons.remove(0)));
 			addFist((YogFist)Reflection.newInstance(challengeSummons.remove(0)));
 
-/*			if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)){
-				addFist((YogFist)Reflection.newInstance(challengeSummons.remove(0)));
-			}*/
-
 			CellEmitter.get(Dungeon.level.exit()-1).burst(ShadowParticle.UP, 25);
 			CellEmitter.get(Dungeon.level.exit()).burst(ShadowParticle.UP, 100);
 			CellEmitter.get(Dungeon.level.exit()+1).burst(ShadowParticle.UP, 25);

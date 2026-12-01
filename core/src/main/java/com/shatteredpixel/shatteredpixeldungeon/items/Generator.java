@@ -86,8 +86,11 @@ import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfVitality;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfWealth;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfIdentify;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfLullaby;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRecharging;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRemoveCurse;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTransmutation;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.Spell;
@@ -358,22 +361,25 @@ public class Generator {
 
 			// Running Dungeon.chooseScrolls() here doesn't actually matter, but we need it to prevent a crash.
 			// It's important to make Dungeon.selectedScrolls.get(x) non-null when SCROLL.classes actually runs, but the list itself is never used
+
+
 			Dungeon.chooseScrolls();
+
 			SCROLL.classes = new Class<?>[]{
 					ScrollOfUpgrade.class, //See Dungeon.upgradeDifficultyMultiplier() in Level.java
 					ScrollOfIdentify.class,
 					ScrollOfRemoveCurse.class,
 					ScrollOfMagicMapping.class,
+					ScrollOfTeleportation.class,
+					ScrollOfRecharging.class,
+					ScrollOfLullaby.class,
+					Dungeon.selectScroll(Dungeon.rareScroll1),
+					Dungeon.selectScroll(Dungeon.rareScroll2),
+					Dungeon.selectScroll(Dungeon.rareScroll3),
 					ScrollOfTransmutation.class,
-					Dungeon.selectedScrolls.get(0),
-					Dungeon.selectedScrolls.get(1),
-					Dungeon.selectedScrolls.get(2),
-					Dungeon.selectedScrolls.get(3),
-					Dungeon.selectedScrolls.get(4),
 			};
-			SCROLL.defaultProbs = new float[]{ 0, 3, 2, 2, 1, 1, 1, 1, 2, 2};
+			SCROLL.defaultProbs = new float[]{ 0, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1};
 			SCROLL.probs = SCROLL.defaultProbs.clone();
-			System.out.println("Dungeon.selectedScrolls: " + Dungeon.selectedScrolls);
 
 			STONE.classes = new Class<?>[]{
 					StoneOfEnchantment.class,

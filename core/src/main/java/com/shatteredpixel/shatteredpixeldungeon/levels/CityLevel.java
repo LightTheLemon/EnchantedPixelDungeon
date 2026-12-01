@@ -161,6 +161,7 @@ public class CityLevel extends RegularLevel {
 
 								Dungeon.hero.live(); //clears all non-persist buffs, resets hunger/regen
 								hero.HP = hero.HT; //full heal
+								if (Dungeon.swapStrength) hero.STR = 18;
 
 								EscapeCrystal crystal = hero.belongings.getItem(EscapeCrystal.class);
 								if (crystal == null) {

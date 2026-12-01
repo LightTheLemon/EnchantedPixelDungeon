@@ -67,6 +67,7 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
+import com.zrp200.scrollofdebug.ScrollOfDebug;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -182,15 +183,19 @@ public abstract class Scroll extends Item {
 		super.execute( hero, action );
 
 		if (action.equals( AC_READ )) {
-			
-			if (hero.buff(MagicImmune.class) != null){
-				GLog.w( Messages.get(this, "no_magic") );
-			} else if (hero.buff( Blindness.class ) != null) {
-				GLog.w( Messages.get(this, "blinded") );
-			} else if (hero.buff(UnstableSpellbook.bookRecharge.class) != null
-					&& hero.buff(UnstableSpellbook.bookRecharge.class).isCursed()
-					&& !(this instanceof ScrollOfRemoveCurse)){
-				GLog.n( Messages.get(this, "cursed") );
+
+			if (!(this instanceof ScrollOfDebug) ) {
+				if (hero.buff(MagicImmune.class) != null){
+					GLog.w( Messages.get(this, "no_magic") );
+				} else if (hero.buff( Blindness.class ) != null) {
+					GLog.w( Messages.get(this, "blinded") );
+				} else if (hero.buff(UnstableSpellbook.bookRecharge.class) != null
+						&& hero.buff(UnstableSpellbook.bookRecharge.class).isCursed()
+						&& !(this instanceof ScrollOfRemoveCurse)){
+					GLog.n( Messages.get(this, "cursed") );
+				} else {
+					doRead();
+				}
 			} else {
 				doRead();
 			}

@@ -53,15 +53,16 @@ public class UnstableSpell extends Spell {
 	
 	private static HashMap<Class<? extends Scroll>, Float> scrollChances = new HashMap<>();
 	static{
-		scrollChances.put( ScrollOfIdentify.class,          3f );
-		scrollChances.put( ScrollOfRemoveCurse.class,       2f );
-		scrollChances.put( ScrollOfMagicMapping.class,      2f );
-		scrollChances.put( ScrollOfTransmutation.class,    1f );
-		scrollChances.put( Dungeon.selectedScrolls.get(0), 2f );
-		scrollChances.put( Dungeon.selectedScrolls.get(1), 2f );
-		scrollChances.put( Dungeon.selectedScrolls.get(2), 2f );
-		scrollChances.put( Dungeon.selectedScrolls.get(3), 3f );
-		scrollChances.put( Dungeon.selectedScrolls.get(4), 3f );
+		scrollChances.put( ScrollOfIdentify.class,                   3f );
+		scrollChances.put( ScrollOfRemoveCurse.class,                2f );
+		scrollChances.put( ScrollOfMagicMapping.class,               2f );
+		scrollChances.put( ScrollOfTransmutation.class,              1f );
+		scrollChances.put( ScrollOfTeleportation.class,              2f );
+		scrollChances.put( ScrollOfRecharging.class,                 2f );
+		scrollChances.put( ScrollOfLullaby.class,                    2f );
+		scrollChances.put( Dungeon.selectScroll(Dungeon.rareScroll1),2f );
+		scrollChances.put( Dungeon.selectScroll(Dungeon.rareScroll2),1f );
+		scrollChances.put( Dungeon.selectScroll(Dungeon.rareScroll3),1f );
 
 	}
 
@@ -91,18 +92,17 @@ public class UnstableSpell extends Spell {
 	protected void onCast(Hero hero) {
 
 		RingOfConservation.detachProc( this, 1 );
-		//detach( curUser.belongings.backpack );
 		updateQuickslot();
 		
 		Scroll s = Reflection.newInstance(Random.chances(scrollChances));
 
 		//reroll the scroll until it is relevant for the situation (whether there are visible enemies)
 		if (hero.visibleEnemies() == 0){
-			while (!nonCombatScrolls.contains(s.getClass()) && Dungeon.selectedScrolls.contains(s) ){
+			while (!nonCombatScrolls.contains(s.getClass() ) ){
 				s = Reflection.newInstance(Random.chances(scrollChances));
 			}
 		} else {
-			while (!combatScrolls.contains(s.getClass()) && Dungeon.selectedScrolls.contains(s)){
+			while (!combatScrolls.contains(s.getClass()) ){
 				s = Reflection.newInstance(Random.chances(scrollChances));
 			}
 		}

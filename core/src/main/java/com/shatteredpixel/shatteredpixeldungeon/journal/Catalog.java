@@ -233,14 +233,13 @@ public enum Catalog {
 				ScrollOfIdentify.class,
 				ScrollOfRemoveCurse.class,
 				ScrollOfMagicMapping.class,
+				ScrollOfTeleportation.class,
 				ScrollOfRecharging.class,
 				ScrollOfLullaby.class,
-				ScrollOfTeleportation.class,
-				ScrollOfTransmutation.class,
-				ScrollOfMirrorImage.class,
-				ScrollOfRage.class,
-				ScrollOfTerror.class,
-				ScrollOfPsionicBlast.class);
+				Dungeon.selectScroll(Dungeon.rareScroll1),
+				Dungeon.selectScroll(Dungeon.rareScroll2),
+				Dungeon.selectScroll(Dungeon.rareScroll3),
+				ScrollOfTransmutation.class);
 
 		SEEDS.addItems(Generator.Category.SEED.classes);
 

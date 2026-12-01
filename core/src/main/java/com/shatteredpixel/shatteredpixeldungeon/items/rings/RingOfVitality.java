@@ -16,10 +16,10 @@ public class RingOfVitality extends Ring {
     public String statsInfo() {
         if (isIdentified()){
             String info = Messages.get(this, "stats",
-                    Messages.decimalFormat("#.##", 100f * (Math.pow(1.1f, soloBuffedBonus()) - 1f)));
+                    Messages.decimalFormat("#.##", 100f * (Math.pow(1.1f, soloBuffedBonus()))));
             if (isEquipped(Dungeon.hero) && soloBuffedBonus() != combinedBuffedBonus(Dungeon.hero)){
                 info += "\n\n" + Messages.get(this, "combined_stats",
-                        Messages.decimalFormat("#.##", 100f * (Math.pow(1.1f, combinedBuffedBonus(Dungeon.hero)) - 1f)));
+                        Messages.decimalFormat("#.##", 100f * (Math.pow(1.1f, combinedBuffedBonus(Dungeon.hero)))));
             }
             return info;
         } else {
@@ -30,7 +30,7 @@ public class RingOfVitality extends Ring {
     public String upgradeStat1(int level){
         if (cursed && cursedKnown) level = Math.min(-1, level-3);
 
-        return Messages.decimalFormat("#.##", 100f * (((level + 1) * 0.10f) + 1f ))  + "%";
+        return Messages.decimalFormat("#.##", 100f * (Math.pow(1.1f, level + 1)))  + "%";
     }
 
     @Override

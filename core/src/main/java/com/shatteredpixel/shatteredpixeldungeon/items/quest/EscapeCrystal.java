@@ -261,6 +261,8 @@ public class EscapeCrystal extends Item {
 		Dungeon.hero.live(); //clears all non-persist buffs, resets hunger/regen
 		Dungeon.hero.HP = Dungeon.hero.HT; //full heal
 
+		if (Dungeon.swapStrength) Dungeon.hero.STR = Hero.STARTING_STR;
+
 		//logic for removing Warrior's Seal or Mage's staff
 		if (preserve instanceof Armor && ((Armor) preserve).checkSeal() != null){
 			BrokenSeal seal = ((Armor) preserve).checkSeal();

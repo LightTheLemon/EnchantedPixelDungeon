@@ -51,13 +51,10 @@ import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TalismanOfForesi
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfLullaby;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMirrorImage;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRage;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRecharging;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTerror;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfPsionicBlast;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRage;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTerror;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfRegrowth;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfWarding;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
@@ -100,11 +97,8 @@ import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.Date;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
 
@@ -230,7 +224,9 @@ public class Dungeon {
 	public static boolean swapStrength;
 	public static boolean swapExperience;
 	public static boolean swapGas;
-	public static List<Class<? extends Scroll>> selectedScrolls = new ArrayList<>();
+	public static int rareScroll1;
+	public static int rareScroll2;
+	public static int rareScroll3;
 
 	//we initialize the seed separately so that things like interlevelscene can access it early
 	public static void initSeed(){
@@ -263,21 +259,30 @@ public class Dungeon {
 
 	public static void chooseScrolls() {
 
-		//Extra scrolls to select from to add to drop pool. Only 5 will be added.
-		Class<? extends Scroll>[] extraScrolls = new Class[]{
-				ScrollOfMirrorImage.class,
-				ScrollOfRecharging.class,
-				ScrollOfTeleportation.class,
-				ScrollOfLullaby.class,
-				ScrollOfTerror.class,
-				ScrollOfRage.class,
-				ScrollOfPsionicBlast.class,
-		};
-		System.out.println("chooseScrolls() runs: " + selectedScrolls);
-		selectedScrolls = new ArrayList<> (Arrays.asList(extraScrolls));
-		Collections.shuffle(selectedScrolls);
-		selectedScrolls.remove(6);
-		selectedScrolls.remove(5);
+		rareScroll1 = Random.Int(4);
+
+		do {
+			rareScroll2 = Random.Int(4);
+		} while (rareScroll1 == rareScroll2);
+
+		do {
+			rareScroll3 = Random.Int(4);
+		} while (rareScroll1 == rareScroll3 || rareScroll2 == rareScroll3);
+
+	}
+
+	public static Class<? extends Scroll> selectScroll(int number) {
+
+		switch (number) {
+			case 1:
+				return ScrollOfMirrorImage.class;
+			case 2:
+				return ScrollOfTerror.class;
+			case 3:
+				return ScrollOfRage.class;
+			case 4: default:
+				return ScrollOfPsionicBlast.class;
+		}
 
 	}
 
@@ -290,7 +295,6 @@ public class Dungeon {
 
 		choosePotions();
 		chooseScrolls();
-
 
 		Actor.clear();
 		Actor.resetNextID();
@@ -690,11 +694,9 @@ public class Dungeon {
 	private static final String LAST_PLAYED = "last_played";
 	private static final String CHALLENGES	= "challenges";
 	private static final String DIFFICULTY	= "difficulty";
-	private static final String SELECTED_SCROLLS_0 = "selected_scrolls_0";
-	private static final String SELECTED_SCROLLS_1 = "selected_scrolls_1";
-	private static final String SELECTED_SCROLLS_2 = "selected_scrolls_2";
-	private static final String SELECTED_SCROLLS_3 = "selected_scrolls_3";
-	private static final String SELECTED_SCROLLS_4 = "selected_scrolls_4";
+	private static final String RARE_SCROLL_1 = "rare_scroll_1";
+	private static final String RARE_SCROLL_2 = "rare_scroll_2";
+	private static final String RARE_SCROLL_3 = "rare_scroll_3";
 	private static final String SWAP_HEALING = "swap_healing";
 	private static final String SWAP_STRENGTH = "swap_strength";
 	private static final String SWAP_EXPERIENCE = "swap_experience";
@@ -733,17 +735,9 @@ public class Dungeon {
 			bundle.put(SWAP_EXPERIENCE, swapExperience);
 			bundle.put(SWAP_GAS, swapGas);
 
-			bundle.put(SELECTED_SCROLLS_0, selectedScrolls.get(0).getName() );
-			bundle.put(SELECTED_SCROLLS_1, selectedScrolls.get(1).getName() );
-			bundle.put(SELECTED_SCROLLS_2, selectedScrolls.get(2).getName() );
-			bundle.put(SELECTED_SCROLLS_3, selectedScrolls.get(3).getName() );
-			bundle.put(SELECTED_SCROLLS_4, selectedScrolls.get(4).getName() );
-
-			System.out.println("SAVE SELECTED_SCROLLS_0: " + selectedScrolls.get(0).getName());
-			System.out.println("SAVE SELECTED_SCROLLS_1: " + selectedScrolls.get(1).getName());
-			System.out.println("SAVE SELECTED_SCROLLS_2: " + selectedScrolls.get(2).getName());
-			System.out.println("SAVE SELECTED_SCROLLS_3: " + selectedScrolls.get(3).getName());
-			System.out.println("SAVE SELECTED_SCROLLS_4: " + selectedScrolls.get(4).getName());
+			bundle.put(RARE_SCROLL_1, rareScroll1);
+			bundle.put(RARE_SCROLL_2, rareScroll2);
+			bundle.put(RARE_SCROLL_3, rareScroll3);
 
 			bundle.put( MOBS_TO_CHAMPION, mobsToChampion );
 			bundle.put( HERO, hero );
@@ -855,27 +849,9 @@ public class Dungeon {
 		Dungeon.difficulty = bundle.getFloat( DIFFICULTY );
 		Dungeon.mobsToChampion = bundle.getFloat( MOBS_TO_CHAMPION );
 
-		//selectedScrolls = new ArrayList<>();
-
-		selectedScrolls.clear();
-
-		try {
-			selectedScrolls.add((Class<? extends Scroll>)Class.forName(bundle.getString(SELECTED_SCROLLS_0)));
-			selectedScrolls.add((Class<? extends Scroll>)Class.forName(bundle.getString(SELECTED_SCROLLS_1)));
-			selectedScrolls.add((Class<? extends Scroll>)Class.forName(bundle.getString(SELECTED_SCROLLS_2)));
-			selectedScrolls.add((Class<? extends Scroll>) Class.forName(bundle.getString(SELECTED_SCROLLS_3)));
-			selectedScrolls.add((Class<? extends Scroll>) Class.forName(bundle.getString(SELECTED_SCROLLS_4)));
-			System.out.println("LOAD SELECTED_SCROLLS_0: " + ((Class<? extends Scroll>)Class.forName(bundle.getString(SELECTED_SCROLLS_0))));
-			System.out.println("LOAD SELECTED_SCROLLS_1: " + ((Class<? extends Scroll>)Class.forName(bundle.getString(SELECTED_SCROLLS_1))));
-			System.out.println("LOAD SELECTED_SCROLLS_2: " + ((Class<? extends Scroll>)Class.forName(bundle.getString(SELECTED_SCROLLS_2))));
-			System.out.println("LOAD SELECTED_SCROLLS_3: " + ((Class<? extends Scroll>)Class.forName(bundle.getString(SELECTED_SCROLLS_3))));
-			System.out.println("LOAD SELECTED_SCROLLS_4: " + ((Class<? extends Scroll>)Class.forName(bundle.getString(SELECTED_SCROLLS_4))));
-
-
-
-		} catch (ClassNotFoundException e) {
-			throw new IOException(e);
-		}
+		Dungeon.rareScroll1 = bundle.getInt( RARE_SCROLL_1 );
+		Dungeon.rareScroll2 = bundle.getInt( RARE_SCROLL_2 );
+		Dungeon.rareScroll3 = bundle.getInt( RARE_SCROLL_3 );
 
 		Dungeon.swapHealing = bundle.getBoolean(SWAP_HEALING);
 		Dungeon.swapStrength = bundle.getBoolean(SWAP_STRENGTH);

@@ -26,8 +26,11 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.BlankScroll;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfIdentify;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfLullaby;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRecharging;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRemoveCurse;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTransmutation;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
@@ -51,15 +54,16 @@ public class SecretLibraryRoom extends SecretRoom {
 
 	private static HashMap<Class<? extends Scroll>, Float> scrollChances = new HashMap<>();
 	static{
-		scrollChances.put( ScrollOfIdentify.class,            1f );
-		scrollChances.put( ScrollOfRemoveCurse.class,         2f );
-		scrollChances.put( Dungeon.selectedScrolls.get(0),    3f );
-		scrollChances.put( Dungeon.selectedScrolls.get(1),    3f );
-		scrollChances.put( Dungeon.selectedScrolls.get(2),    3f );
-		scrollChances.put( Dungeon.selectedScrolls.get(3),    4f );
-		scrollChances.put( Dungeon.selectedScrolls.get(4),    4f );
-		scrollChances.put( ScrollOfMagicMapping.class,        4f );
-		scrollChances.put( ScrollOfTransmutation.class,       6f );
+		scrollChances.put( ScrollOfIdentify.class,                       1f );
+		scrollChances.put( ScrollOfRemoveCurse.class,                    2f );
+		scrollChances.put( Dungeon.selectScroll(Dungeon.rareScroll1),    3f );
+		scrollChances.put( Dungeon.selectScroll(Dungeon.rareScroll2),    3f );
+		scrollChances.put( Dungeon.selectScroll(Dungeon.rareScroll3),    3f );
+		scrollChances.put( ScrollOfTeleportation.class,                  4f );
+		scrollChances.put( ScrollOfRecharging.class,                     4f );
+		scrollChances.put( ScrollOfLullaby.class,                        4f );
+		scrollChances.put( ScrollOfMagicMapping.class,                   4f );
+		scrollChances.put( ScrollOfTransmutation.class,                  6f );
 	}
 	
 	public void paint( Level level ) {

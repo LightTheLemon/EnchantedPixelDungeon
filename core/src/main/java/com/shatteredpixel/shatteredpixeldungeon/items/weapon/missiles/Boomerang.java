@@ -54,9 +54,8 @@ public class Boomerang extends MissileWeapon {
 
 	@Override
 	public int max(int lvl) {
-		return  8 * tier +                                      //32 base, up from 20 because you get less of them
-				Math.round(1.3f*(tier + 1)) * lvl;              //+6.5 per level, up from +4
-
+		return  7 * tier +                               //28 base, up from 20
+				(tier + 1) * lvl;                        //+5 per level, up from +3
 	}
 
 	boolean circlingBack = false;
@@ -64,14 +63,14 @@ public class Boomerang extends MissileWeapon {
 	@Override
 	protected float adjacentAccFactor(Char owner, Char target) {
 		if (circlingBack){
-			new Flare( 6, 16 ).color(0xFFFFFF, true).show( target.sprite, 0.5f );
+			new Flare( 6, 16 ).color(0xFFFFFF, false).show( target.sprite, 0.3f );
 			return 1_000_000;
 		}
 		return super.adjacentAccFactor(owner, target);
 	}
 	@Override
 	public int damageRoll(Char owner) {
-		//if (circlingBack) return Math.round(1.2f * super.damageRoll(owner));
+		if (circlingBack) return Math.round(1.05f * super.damageRoll(owner));
 		return super.damageRoll(owner);
 	}
 	@Override
@@ -101,9 +100,11 @@ public class Boomerang extends MissileWeapon {
 
 	@Override
 	protected void onThrow( int cell ) {
-		if (cell == Dungeon.hero.pos) {
+		Char mob = Dungeon.level.findMob(cell);
+		if (mob == Dungeon.hero) {
 			super.onThrow(cell);
 		} else {
+			if (mob != null) curUser.shoot( mob, this );
 			Buff.append(Dungeon.hero, CircleBack.class).setup(this, cell, Dungeon.hero.pos, Dungeon.depth, Dungeon.branch);
 		}
 	}
@@ -128,7 +129,7 @@ public class Boomerang extends MissileWeapon {
 			this.returnPos = returnPos;
 			this.returnDepth = returnDepth;
 			this.returnBranch = returnBranch;
-			left = 5;
+			left = 4;
 		}
 		
 		public int returnPos(){
@@ -295,7 +296,6 @@ public class Boomerang extends MissileWeapon {
 
 			if (h.type != Heap.Type.HEAP){
 				if (h.type != Heap.Type.CHEST) GLog.w(Messages.get(Boomerang.class, "cant_grab"));
-				hero.spend(Actor.TICK);
 				h.sprite.drop();
 			} else {
 
@@ -320,8 +320,6 @@ public class Boomerang extends MissileWeapon {
 				}
 			}
 
-		} else {
-			hero.spend(Actor.TICK);
 		}
 
 	}

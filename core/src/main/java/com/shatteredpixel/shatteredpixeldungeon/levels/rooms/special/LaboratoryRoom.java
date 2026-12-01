@@ -75,7 +75,7 @@ public class LaboratoryRoom extends SpecialRoom {
 						level.heaps.get( pos ) != null);
 
 		int amt = Random.Int(2, (4 + Dungeon.depth / 5));
-		if (Random.Float() < 0.1f) level.drop( new EnergyCrystal().quantity(amt), pos );
+		level.drop( new EnergyCrystal().quantity(amt - 1), pos );
 		Item ingredient = Random.Float() < 0.5f ? new EmptyBottle() : new BlankScroll();
 		do {
 			pos = level.pointToCell(random());
