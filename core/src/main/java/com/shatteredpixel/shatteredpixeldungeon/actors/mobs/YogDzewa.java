@@ -404,8 +404,10 @@ public class YogDzewa extends Mob {
 			GLog.n(Messages.get(this, "darkness"));
 			sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "invulnerable"));
 
-			addFist((YogFist)Reflection.newInstance(fistSummons.remove(0)));
-			addFist((YogFist)Reflection.newInstance(challengeSummons.remove(0)));
+			if(!fistSummons.isEmpty())
+				addFist((YogFist)Reflection.newInstance(fistSummons.remove(0)));
+			if(!challengeSummons.isEmpty())
+				addFist((YogFist)Reflection.newInstance(challengeSummons.remove(0)));
 
 			CellEmitter.get(Dungeon.level.exit()-1).burst(ShadowParticle.UP, 25);
 			CellEmitter.get(Dungeon.level.exit()).burst(ShadowParticle.UP, 100);
