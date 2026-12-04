@@ -97,7 +97,7 @@ public class DewVial extends Item {
 				float missingHealthPercent = 1f - (hero.HP / (float)hero.HT);
 
 				//each drop is worth 5% of total health
-				float dropsNeeded = missingHealthPercent / 0.05f / RingOfVitality.HealingMultiplier(hero);
+				float dropsNeeded = missingHealthPercent / 0.05f / RingOfVitality.vitalityScaler(hero);
 
 				//we are getting extra heal value, scale back drops needed accordingly
 				if (dropsNeeded > 1.01f && VialOfBlood.delayBurstHealing()){
@@ -149,9 +149,9 @@ public class DewVial extends Item {
 				float efficiency;
 
 				if (hero.HP >= hero.HT * 0.75f) {
-					efficiency = 0.05f / RingOfVitality.HealingMultiplier(hero);
+					efficiency = 0.05f / RingOfVitality.vitalityScaler(hero);
 				} else {
-					efficiency = 0.04f / RingOfVitality.HealingMultiplier(hero); //most of the time, its less efficient
+					efficiency = 0.04f / RingOfVitality.vitalityScaler(hero); //most of the time, its less efficient
 				}
 				float dropsNeeded = Math.min(5, missingHealthPercent / efficiency);
 

@@ -39,13 +39,12 @@ import java.util.ArrayList;
 public class ScrollOfRetribution extends Scroll {
 
 	{
-		icon = ItemSpriteSheet.Icons.SCROLL_RETRIB;
+		icon = ItemSpriteSheet.Icons.SCROLL_BLAST;
 	}
 	
 	@Override
 	public void doRead() {
 
-		//detach(curUser.belongings.backpack);
 		RingOfConservation.detachProc(curItem, 1);
 		GameScene.flash( 0x80FFFFFF );
 		

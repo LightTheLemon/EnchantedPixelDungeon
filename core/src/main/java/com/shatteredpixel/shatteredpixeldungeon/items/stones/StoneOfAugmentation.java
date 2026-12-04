@@ -65,7 +65,6 @@ public class StoneOfAugmentation extends InventoryStone {
 		ScrollOfUpgrade.upgrade(curUser);
 		if (!anonymous) {
 			RingOfConservation.detachProc(curItem, 1);
-			//curItem.detach(curUser.belongings.backpack);
 			Catalog.countUse(getClass());
 			Talent.onRunestoneUsed(curUser, curUser.pos, getClass());
 		}
@@ -77,7 +76,6 @@ public class StoneOfAugmentation extends InventoryStone {
 		useAnimation();
 		ScrollOfUpgrade.upgrade(curUser);
 		if (!anonymous) {
-			//curItem.detach(curUser.belongings.backpack);
 			RingOfConservation.detachProc(curItem, 1);
 			Catalog.countUse(getClass());
 			Talent.onRunestoneUsed(curUser, curUser.pos, getClass());
@@ -91,7 +89,7 @@ public class StoneOfAugmentation extends InventoryStone {
 
 	@Override
 	public int energyVal() {
-		return 5 * quantity;
+		return 6 * quantity;
 	}
 	
 	public class WndAugment extends Window {

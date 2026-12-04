@@ -47,7 +47,6 @@ public class ScrollOfMirrorImage extends Scroll {
 	
 	@Override
 	public void doRead() {
-		//detach(curUser.belongings.backpack);
 		RingOfConservation.detachProc(curItem, 1);
 		if ( spawnImages(curUser, NIMAGES) > 0){
 			GLog.i(Messages.get(this, "copies"));

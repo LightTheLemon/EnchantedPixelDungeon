@@ -90,6 +90,7 @@ public class WandOfFrost extends DamageWand {
 				//6.67% less damage per turn of chill remaining, to a max of 10 turns (50% dmg)
 				float chillturns = Math.min(10, ch.buff(Chill.class).cooldown());
 				damage = (int)Math.round(damage * Math.pow(0.9333f, chillturns));
+				if (chillturns >= 10) Buff.affect(ch, Frost.class, Frost.DURATION);
 			} else {
 				ch.sprite.burst( 0xFF99CCFF, buffedLvl() / 2 + 2 );
 			}

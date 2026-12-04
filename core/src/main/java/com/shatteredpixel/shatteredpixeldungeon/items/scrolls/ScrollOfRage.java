@@ -43,7 +43,6 @@ public class ScrollOfRage extends Scroll {
 	@Override
 	public void doRead() {
 
-		//detach(curUser.belongings.backpack);
 		RingOfConservation.detachProc(curItem, 1);
 		for (Mob mob : Dungeon.level.mobs.toArray( new Mob[0] )) {
 			mob.beckon( curUser.pos );

@@ -43,7 +43,6 @@ public class ScrollOfMagicMapping extends Scroll {
 	@Override
 	public void doRead() {
 
-		//detach(curUser.belongings.backpack);
 		RingOfConservation.detachProc(curItem, 1);
 		int length = Dungeon.level.length();
 		int[] map = Dungeon.level.map;

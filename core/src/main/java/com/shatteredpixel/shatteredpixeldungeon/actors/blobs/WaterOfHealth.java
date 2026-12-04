@@ -69,7 +69,7 @@ public class WaterOfHealth extends WellWater {
 			healing.setHeal(hero.HT, 0, VialOfBlood.maxHealPerTurn(), true);
 			healing.applyVitalityEffect();
 		} else {
-			hero.HP = Math.min(hero.HT, hero.HP + (int)(hero.HT / RingOfVitality.HealingMultiplier(Dungeon.hero)));
+			hero.HP = Math.min(hero.HT, hero.HP + (int)(hero.HT / RingOfVitality.vitalityScaler(Dungeon.hero)));
 			hero.sprite.emitter().start(Speck.factory(Speck.HEALING), 0.4f, 4);
 			hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(hero.HT), FloatingText.HEALING);
 		}

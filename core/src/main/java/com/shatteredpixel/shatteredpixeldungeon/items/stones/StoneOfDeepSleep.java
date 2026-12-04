@@ -34,6 +34,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfConservation;
+import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfVitality;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.noosa.audio.Sample;
 
@@ -69,7 +70,7 @@ public class StoneOfDeepSleep extends Runestone {
 
 			} else if (c instanceof Hero) {
 
-				Buff.affect(c, MagicalSleep.class).limitedTurns(hero.HT / 5);
+				Buff.affect(c, MagicalSleep.class).limitedTurns((int) (hero.HT / 5 / RingOfVitality.vitalityScaler(curUser)));
 				c.sprite.centerEmitter().start(Speck.factory(Speck.NOTE), 0.3f, 3);
 			}
 

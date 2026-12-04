@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfFeatherFall;
+import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfVitality;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
@@ -142,7 +143,7 @@ public class Chasm implements Hero.Doom {
 
 		Dungeon.level.occupyCell(hero );
 		Buff.prolong( hero, Cripple.class, Cripple.DURATION * 2 );
-		hero.damage( Math.max( hero.HT / 3, hero.HP / 2 ), new Chasm() ); //At least 33% of your max health, up to 50% at full health
+		hero.damage((int) (Math.max( hero.HT / 3, hero.HP / 2 ) / RingOfVitality.vitalityScaler(hero)), new Chasm() ); //At least 33% of your max health, up to 50% at full health
 	}
 
 	public static void mobFall( Mob mob ) {

@@ -76,7 +76,6 @@ public class Food extends Item {
 
 			RingOfConservation.detachProc( this, 1 );
 			
-			//detach( hero.belongings.backpack );
 			Catalog.countUse(getClass());
 			
 			satisfy(hero);

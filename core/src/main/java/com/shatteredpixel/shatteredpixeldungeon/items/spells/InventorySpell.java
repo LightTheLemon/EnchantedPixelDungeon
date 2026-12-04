@@ -86,7 +86,6 @@ public abstract class InventorySpell extends Spell {
 				//so we don't do a lot of logic here
 				if (!(curItem instanceof MagicalInfusion)) {
 					RingOfConservation.detachProc(curItem, 1);
-					//curItem = detach(curUser.belongings.backpack);
 				}
 				
 				((InventorySpell)curItem).onItemSelected( item );

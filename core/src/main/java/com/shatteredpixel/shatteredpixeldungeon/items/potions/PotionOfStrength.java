@@ -167,7 +167,7 @@ public class PotionOfStrength extends Potion {
 				}
 
 				if (!identifiedByUse) {
-					curItem.detach(curUser.belongings.backpack);
+					RingOfConservation.detachProc(curItem, 1);
 				}
 				identifiedByUse = false;
 

@@ -122,7 +122,6 @@ public class SummonElemental extends Spell {
 			curUser.spendAndNext(Actor.TICK);
 
 			RingOfConservation.detachProc( this, 1 );
-			//detach(Dungeon.hero.belongings.backpack);
 			Catalog.countUse(getClass());
 			if (Random.Float() < talentChance){
 				Talent.onScrollUsed(curUser, curUser.pos, talentFactor, getClass());
@@ -249,7 +248,7 @@ public class SummonElemental extends Spell {
 			inputs =  new Class[]{Embers.class};
 			inQuantity = new int[]{1};
 
-			cost = 10;
+			cost = 4;
 
 			output = SummonElemental.class;
 			outQuantity = OUT_QUANTITY;

@@ -78,6 +78,7 @@ public class Alchemize extends Spell {
 		return (int)(4 * (quantity/(float)Recipe.OUT_QUANTITY));
 	}
 
+	//No longer craftable (see Recipe.java)
 	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe {
 
 		private static final int OUT_QUANTITY = 8;

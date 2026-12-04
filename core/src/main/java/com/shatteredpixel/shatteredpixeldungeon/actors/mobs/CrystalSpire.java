@@ -294,7 +294,7 @@ public class CrystalSpire extends Mob {
 	@Override
 	public void damage(int dmg, Object src) {
 		if (!(src instanceof Pickaxe) ){
-			dmg = 0;
+			dmg /= 2;
 		}
 		super.damage(dmg, src);
 	}

@@ -89,7 +89,7 @@ public class PotionOfHealing extends Potion {
 					healing.applyVitalityEffect();
 				} else {
 					float healAmount = ch.HT;
-					healAmount /= RingOfVitality.HealingMultiplier(Dungeon.hero);
+					healAmount /= RingOfVitality.vitalityScaler(Dungeon.hero);
 					healAmount *= Math.max(0.03f, Dungeon.healingDifficultyMultiplier());
 
 					ch.HP = Math.round( Math.min(ch.HT, ch.HP + healAmount) );
@@ -133,7 +133,7 @@ public class PotionOfHealing extends Potion {
 
 			} else {
 
-				healAmount /= RingOfVitality.HealingMultiplier(Dungeon.hero);
+				healAmount /= RingOfVitality.vitalityScaler(Dungeon.hero);
 				ch.HP = Math.min( ch.HT, Math.round(ch.HP + healAmount));
 
 			}

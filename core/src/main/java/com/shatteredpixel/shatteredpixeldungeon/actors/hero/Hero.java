@@ -1387,7 +1387,7 @@ public class Hero extends Char {
 						//1 hunger spent total
 						if (Dungeon.level.map[action.dst] == Terrain.WALL_DECO){
 							//only mine gold in CavesLevel
-							if (Dungeon.level instanceof CavesLevel) {
+							if (Dungeon.level instanceof CavesLevel || Dungeon.depth == 15) {
 								DarkGold gold = new DarkGold();
 								if (gold.doPickUp( Dungeon.hero )) {
 									DarkGold existing = Dungeon.hero.belongings.getItem(DarkGold.class);

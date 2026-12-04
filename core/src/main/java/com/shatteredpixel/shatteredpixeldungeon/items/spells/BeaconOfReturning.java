@@ -215,7 +215,6 @@ public class BeaconOfReturning extends Spell {
 			Notes.remove(Notes.Landmark.BEACON_LOCATION, tracker.returnDepth);
 			if (tracker.target != null) tracker.detach();
 		}
-		//detach(hero.belongings.backpack);
 		RingOfConservation.detachProc(curItem, 1);
 		Catalog.countUse(getClass());
 		if (Random.Float() < talentChance){
@@ -275,21 +274,22 @@ public class BeaconOfReturning extends Spell {
 	public int energyVal() {
 		return (int)(12 * (quantity/(float)Recipe.OUT_QUANTITY));
 	}
-	
+
+	//No longer craftable (see Recipe.java)
 	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
 
 		private static final int OUT_QUANTITY = 5;
-		
+
 		{
 			inputs =  new Class[]{ScrollOfTeleportation.class};
 			inQuantity = new int[]{1};
-			
+
 			cost = 12;
-			
+
 			output = BeaconOfReturning.class;
 			outQuantity = OUT_QUANTITY;
 		}
-		
+
 	}
 
 	public static class BeaconTracker extends Buff {

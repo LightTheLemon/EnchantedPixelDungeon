@@ -664,22 +664,24 @@ public class ItemSpriteSheet {
 		assignItemRect(BREW_UNSTABLE,   11, 13);
 	}
 	
-	private static final int SPELLS         =                               xy(1, 27);  //16 slots
-	public static final int WILD_ENERGY     = SPELLS+0;
-	public static final int PHASE_SHIFT     = SPELLS+1;
-	public static final int TELE_GRAB       = SPELLS+2;
-	public static final int UNSTABLE_SPELL  = SPELLS+3;
-	public static final int CURSE_INFUSE    = SPELLS+4;
-	public static final int MAGIC_INFUSE    = SPELLS+5;
-	public static final int ALCHEMIZE       = SPELLS+6;
-	public static final int RECYCLE         = SPELLS+7;
-	public static final int RECLAIM_TRAP    = SPELLS+8;
-	public static final int RETURN_BEACON   = SPELLS+9;
-	public static final int SUMMON_ELE      = SPELLS+10;
-	public static final int SUMMON_ELE_FIRE = SPELLS+11;
-	public static final int SUMMON_ELE_FROST= SPELLS+12;
-	public static final int SUMMON_ELE_SHOCK= SPELLS+13;
-	public static final int SUMMON_ELE_CHAOS= SPELLS+14;
+	private static final int SPELLS          =                              xy(1, 27);  //16 slots
+	public static final int WILD_ENERGY      = SPELLS+0;
+	public static final int PHASE_SHIFT      = SPELLS+1;
+	public static final int TELE_GRAB        = SPELLS+2;
+	public static final int UNSTABLE_SPELL   = SPELLS+3;
+	public static final int CURSE_INFUSE     = SPELLS+4;
+	public static final int MAGIC_INFUSE     = SPELLS+5;
+	public static final int ALCHEMIZE        = SPELLS+6;
+	public static final int RECYCLE          = SPELLS+7;
+	public static final int RECLAIM_TRAP     = SPELLS+8;
+	public static final int RETURN_BEACON    = SPELLS+9;
+	public static final int SUMMON_ELE       = SPELLS+10;
+	public static final int SUMMON_ELE_FIRE  = SPELLS+11;
+	public static final int SUMMON_ELE_FROST = SPELLS+12;
+	public static final int SUMMON_ELE_SHOCK = SPELLS+13;
+	public static final int SUMMON_ELE_CHAOS = SPELLS+14;
+	public static final int METAMORPHOSIS    = SPELLS+15;
+
 
 	static{
 		assignItemRect(WILD_ENERGY,     6, 15);
@@ -699,6 +701,8 @@ public class ItemSpriteSheet {
 		assignItemRect(SUMMON_ELE_FROST, 8, 16);
 		assignItemRect(SUMMON_ELE_SHOCK, 8, 16);
 		assignItemRect(SUMMON_ELE_CHAOS, 8, 16);
+
+		assignItemRect(METAMORPHOSIS,    12, 12);
 	}
 	
 	private static final int FOOD       =                                   xy(1, 28);  //16 slots
@@ -880,9 +884,11 @@ public class ItemSpriteSheet {
 		public static final int SCROLL_LULLABY  = SCROLLS+6;
 		public static final int SCROLL_MAGICMAP = SCROLLS+7;
 		public static final int SCROLL_RAGE     = SCROLLS+8;
-		public static final int SCROLL_RETRIB   = SCROLLS+9;
+		public static final int SCROLL_BLAST    = SCROLLS+9;
 		public static final int SCROLL_TERROR   = SCROLLS+10;
 		public static final int SCROLL_TRANSMUTE= SCROLLS+11;
+		public static final int SCROLL_POLYMORPH= SCROLLS+12;
+
 		static {
 			assignIconRect( SCROLL_UPGRADE,     7, 7 );
 			assignIconRect( SCROLL_IDENTIFY,    4, 7 );
@@ -893,11 +899,12 @@ public class ItemSpriteSheet {
 			assignIconRect( SCROLL_LULLABY,     7, 6 );
 			assignIconRect( SCROLL_MAGICMAP,    7, 7 );
 			assignIconRect( SCROLL_RAGE,        6, 6 );
-			assignIconRect( SCROLL_RETRIB,      5, 6 );
+			assignIconRect( SCROLL_BLAST,       5, 6 );
 			assignIconRect( SCROLL_TERROR,      5, 7 );
 			assignIconRect( SCROLL_TRANSMUTE,   7, 7 );
+			assignIconRect( SCROLL_POLYMORPH,   6, 6 );
 		}
-		//Most of these are obsolete:
+		//Unused:
 		private static final int EXOTIC_SCROLLS =                            xy(1, 4);  //16 slots
 		public static final int SCROLL_ENCHANT  = EXOTIC_SCROLLS+0;
 		public static final int SCROLL_DIVINATE = EXOTIC_SCROLLS+1;

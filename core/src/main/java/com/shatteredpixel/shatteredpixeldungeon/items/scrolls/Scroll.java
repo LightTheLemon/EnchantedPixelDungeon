@@ -36,7 +36,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.ItemStatusHandler;
 import com.shatteredpixel.shatteredpixeldungeon.items.Recipe;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.UnstableSpellbook;
-import com.shatteredpixel.shatteredpixeldungeon.items.bags.ScrollHolder;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.Runestone;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfAggression;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfAugmentation;
@@ -619,6 +618,7 @@ public abstract class Scroll extends Item {
 		stones.put(ScrollOfTransmutation.class,  StoneOfAugmentation.class);
 		stones.put(ScrollOfUpgrade.class,        StoneOfEnchantment.class);
 		stones.put(ScrollOfPsionicBlast.class,   StoneOfBlast.class);
+		stones.put(ScrollOfPolymorph.class,      StoneOfFlock.class);
 	}
 
 	private static HashMap<Class<?extends Runestone>, Class<?extends Scroll>> scrolls = new HashMap<>();

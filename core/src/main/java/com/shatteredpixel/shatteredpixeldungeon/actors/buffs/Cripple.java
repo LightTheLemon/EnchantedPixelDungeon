@@ -25,7 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 
 public class Cripple extends FlavourBuff {
 
-	public static final float DURATION	= 10f;
+	public static final float DURATION	= 15f;
 
 	{
 		type = buffType.NEGATIVE;

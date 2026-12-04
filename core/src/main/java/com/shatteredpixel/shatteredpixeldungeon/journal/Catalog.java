@@ -236,10 +236,11 @@ public enum Catalog {
 				ScrollOfTeleportation.class,
 				ScrollOfRecharging.class,
 				ScrollOfLullaby.class,
+				ScrollOfTransmutation.class,
 				Dungeon.selectScroll(Dungeon.rareScroll1),
 				Dungeon.selectScroll(Dungeon.rareScroll2),
-				Dungeon.selectScroll(Dungeon.rareScroll3),
-				ScrollOfTransmutation.class);
+				Dungeon.selectScroll(Dungeon.rareScroll3)
+				);
 
 		SEEDS.addItems(Generator.Category.SEED.classes);
 

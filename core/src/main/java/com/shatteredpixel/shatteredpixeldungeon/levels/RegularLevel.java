@@ -376,8 +376,8 @@ public abstract class RegularLevel extends Level {
 	@Override
 	protected void createItems() {
 		
-		// drops 3/4/5 items 60%/30%/10% of the time
-		int nItems = 3 + Random.chances(new float[]{6, 3, 1});
+		// drops 2/3/4/5 items 50%/30%/10%/10% of the time
+		int nItems = 2 + Random.chances(new float[]{5, 3, 1, 1});
 
 		if (feeling == Feeling.LARGE){
 			nItems += 2;

@@ -70,7 +70,6 @@ public class ScrollOfRemoveCurse extends InventoryScroll {
 				Degrade.detach(curUser, Degrade.class);
 			}
 
-			//detach(curUser.belongings.backpack);
 			RingOfConservation.detachProc(curItem, 1);
 			GLog.p(Messages.get(this, "spirit"));
 			spirit.cleanse();

@@ -76,40 +76,6 @@ public class WndBlacksmith extends Window {
 
 		ArrayList<RedButton> buttons = new ArrayList<>();
 
-		int pickaxeCost = 2000;
-		RedButton pickaxe = new RedButton(Messages.get(this, "pickaxe", pickaxeCost), 6){
-			@Override
-			protected void onClick() {
-				GameScene.show(new WndOptions(
-						troll.sprite(),
-						Messages.titleCase( troll.name() ),
-                        Messages.get(WndBlacksmith.class, "pickaxe_question"),
-						Messages.get(WndBlacksmith.class, "pickaxe_yes"),
-						Messages.get(WndBlacksmith.class, "pickaxe_no")
-				){
-					@Override
-					protected void onSelect(int index) {
-						if (index == 0){
-							if (Blacksmith.Quest.pickaxe.doPickUp( Dungeon.hero )) {
-								GLog.i( Messages.capitalize(Messages.get(Dungeon.hero, "you_now_have", Blacksmith.Quest.pickaxe.name()) ));
-							} else {
-								Dungeon.level.drop( Blacksmith.Quest.pickaxe, Dungeon.hero.pos ).sprite.drop();
-							}
-							Blacksmith.Quest.favor -= pickaxeCost;
-							Blacksmith.Quest.pickaxe = null;
-							WndBlacksmith.this.hide();
-
-							if (!Blacksmith.Quest.rewardsAvailable()){
-								Notes.remove( Notes.Landmark.TROLL );
-							}
-						}
-					}
-				});
-			}
-		};
-		pickaxe.enable(Blacksmith.Quest.pickaxe != null && Blacksmith.Quest.favor >= pickaxeCost);
-		buttons.add(pickaxe);
-
 		int reforgecost = 500 + 500*Blacksmith.Quest.reforges;
 		RedButton reforge = new RedButton(Messages.get(this, "reforge", reforgecost), 6){
 			@Override
@@ -164,6 +130,40 @@ public class WndBlacksmith extends Window {
 		};
 		smith.enable(Blacksmith.Quest.favor >= 2000);
 		buttons.add(smith);
+
+		int pickaxeCost = 2000;
+		RedButton pickaxe = new RedButton(Messages.get(this, "pickaxe", pickaxeCost), 6){
+			@Override
+			protected void onClick() {
+				GameScene.show(new WndOptions(
+						troll.sprite(),
+						Messages.titleCase( troll.name() ),
+						Messages.get(WndBlacksmith.class, "pickaxe_question"),
+						Messages.get(WndBlacksmith.class, "pickaxe_yes"),
+						Messages.get(WndBlacksmith.class, "pickaxe_no")
+				){
+					@Override
+					protected void onSelect(int index) {
+						if (index == 0){
+							if (Blacksmith.Quest.pickaxe.doPickUp( Dungeon.hero )) {
+								GLog.i( Messages.capitalize(Messages.get(Dungeon.hero, "you_now_have", Blacksmith.Quest.pickaxe.name()) ));
+							} else {
+								Dungeon.level.drop( Blacksmith.Quest.pickaxe, Dungeon.hero.pos ).sprite.drop();
+							}
+							Blacksmith.Quest.favor -= pickaxeCost;
+							Blacksmith.Quest.pickaxe = null;
+							WndBlacksmith.this.hide();
+
+							if (!Blacksmith.Quest.rewardsAvailable()){
+								Notes.remove( Notes.Landmark.TROLL );
+							}
+						}
+					}
+				});
+			}
+		};
+		pickaxe.enable(Blacksmith.Quest.pickaxe != null && Blacksmith.Quest.favor >= pickaxeCost);
+		buttons.add(pickaxe);
 
 		RedButton cashOut = new RedButton(Messages.get(this, "cashout"), 6){
 			@Override

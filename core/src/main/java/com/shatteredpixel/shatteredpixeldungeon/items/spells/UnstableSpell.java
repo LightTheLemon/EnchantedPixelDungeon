@@ -79,13 +79,12 @@ public class UnstableSpell extends Spell {
 
 	private static HashSet<Class<? extends Scroll>> combatScrolls = new HashSet<>();
 	static {
-		combatScrolls.add( ScrollOfMirrorImage.class );
 		combatScrolls.add( ScrollOfRecharging.class );
 		combatScrolls.add( ScrollOfLullaby.class );
-		combatScrolls.add( ScrollOfRage.class );
 		combatScrolls.add( ScrollOfTeleportation.class );
-		combatScrolls.add( ScrollOfTerror.class );
-		combatScrolls.add( ScrollOfPsionicBlast.class);
+		combatScrolls.add( Dungeon.selectScroll(Dungeon.rareScroll1) );
+		combatScrolls.add( Dungeon.selectScroll(Dungeon.rareScroll2) );
+		combatScrolls.add( Dungeon.selectScroll(Dungeon.rareScroll3) );
 	}
 	
 	@Override
@@ -124,7 +123,7 @@ public class UnstableSpell extends Spell {
 
 	@Override
 	public int energyVal() {
-		return 4 * quantity;
+		return 6 * quantity;
 	}
 
 	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {

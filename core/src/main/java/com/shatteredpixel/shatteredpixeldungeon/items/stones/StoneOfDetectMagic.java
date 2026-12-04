@@ -86,7 +86,6 @@ public class StoneOfDetectMagic extends InventoryStone {
 		}
 
 		if (!anonymous) {
-			//curItem.detach(curUser.belongings.backpack);
 			RingOfConservation.detachProc(curItem, 1);
 			Catalog.countUse(getClass());
 			Talent.onRunestoneUsed(curUser, curUser.pos, getClass());

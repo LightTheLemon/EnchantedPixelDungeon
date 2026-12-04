@@ -66,7 +66,7 @@ import java.util.ArrayList;
 public class GnollGeomancer extends Mob {
 
 	{
-		HP = HT = 150;
+		HP = HT = 175;
 		spriteClass = GnollGeomancerSprite.class;
 
 		EXP = 20;

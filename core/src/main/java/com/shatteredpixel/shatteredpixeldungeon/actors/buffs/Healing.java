@@ -104,7 +104,7 @@ public class Healing extends Buff {
 
     public void applyVitalityEffect(){
         if (Dungeon.hero.buff(RingOfVitality.Vitality.class) != null) {
-            healingLeft = Math.round(healingLeft / RingOfVitality.HealingMultiplier(Dungeon.hero));
+            healingLeft = Math.round(healingLeft / RingOfVitality.vitalityScaler(Dungeon.hero));
         }
     }
 	

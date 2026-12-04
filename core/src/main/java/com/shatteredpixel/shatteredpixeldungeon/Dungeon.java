@@ -52,6 +52,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMirrorImage;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfPolymorph;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfPsionicBlast;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRage;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTerror;
@@ -259,14 +260,14 @@ public class Dungeon {
 
 	public static void chooseScrolls() {
 
-		rareScroll1 = Random.Int(4);
+		rareScroll1 = Random.Int(5);
 
 		do {
-			rareScroll2 = Random.Int(4);
+			rareScroll2 = Random.Int(5);
 		} while (rareScroll1 == rareScroll2);
 
 		do {
-			rareScroll3 = Random.Int(4);
+			rareScroll3 = Random.Int(5);
 		} while (rareScroll1 == rareScroll3 || rareScroll2 == rareScroll3);
 
 	}
@@ -274,14 +275,16 @@ public class Dungeon {
 	public static Class<? extends Scroll> selectScroll(int number) {
 
 		switch (number) {
-			case 1:
+			case 0:
 				return ScrollOfMirrorImage.class;
-			case 2:
+			case 1:
 				return ScrollOfTerror.class;
-			case 3:
+			case 2:
 				return ScrollOfRage.class;
-			case 4: default:
+			case 3:
 				return ScrollOfPsionicBlast.class;
+			case 4: default:
+				return ScrollOfPolymorph.class;
 		}
 
 	}

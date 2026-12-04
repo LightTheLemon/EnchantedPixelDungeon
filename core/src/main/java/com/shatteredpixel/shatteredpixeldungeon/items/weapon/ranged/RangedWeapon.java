@@ -263,7 +263,7 @@ abstract public class RangedWeapon extends Weapon {
     @Override
     public int min() {
         if (Dungeon.hero != null){
-            return Math.max(0, min(buffedLvl() + RingOfSharpshooting.levelDamageBonus(Dungeon.hero)));
+            return Math.max(0, min(buffedLvl() + Math.round(0.25f * RingOfSharpshooting.levelDamageBonus(Dungeon.hero))));
         } else {
             return Math.max(0 , min( buffedLvl() ));
         }
@@ -271,7 +271,7 @@ abstract public class RangedWeapon extends Weapon {
     @Override
     public int max() {
         if (Dungeon.hero != null){
-            return Math.max(0, max( buffedLvl() + RingOfSharpshooting.levelDamageBonus(Dungeon.hero) ));
+            return Math.max(0, max( buffedLvl() + Math.round(0.25f * RingOfSharpshooting.levelDamageBonus(Dungeon.hero)) ));
         } else {
             return Math.max(0 , max( buffedLvl() ));
         }

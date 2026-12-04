@@ -83,7 +83,7 @@ public class PotionOfExperience extends Potion {
 			Buff.affect(curUser, DivineInspirationTracker.class).potionUses++;
 
 			if (!identifiedByUse) {
-				curItem.detach(curUser.belongings.backpack);
+				RingOfConservation.detachProc(curItem, 1);
 			}
 			identifiedByUse = false;
 

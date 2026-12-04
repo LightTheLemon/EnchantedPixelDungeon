@@ -52,7 +52,6 @@ public class StoneOfEnchantment extends InventoryStone {
 	@Override
 	protected void onItemSelected(Item item) {
 		if (!anonymous) {
-			//curItem.detach(curUser.belongings.backpack);
 			RingOfConservation.detachProc(curItem, 1);
 			Catalog.countUse(getClass());
 			Talent.onRunestoneUsed(curUser, curUser.pos, getClass());

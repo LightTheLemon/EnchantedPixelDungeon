@@ -59,7 +59,7 @@ public class ScrollOfEnchantment extends ExoticScroll {
 	public void doRead() {
 		if (!isKnown()) {
 			identify();
-			curItem = detach(curUser.belongings.backpack);
+			RingOfConservation.detachProc(curItem, 1);
 			identifiedByUse = true;
 		} else {
 			identifiedByUse = false;

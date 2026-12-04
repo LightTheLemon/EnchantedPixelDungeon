@@ -753,10 +753,9 @@ public abstract class Mob extends Char {
 	@Override
 	public void move(int step, boolean travelling) {
 		super.move(step, travelling);
-		if (usingStealthGamePlay
-				&& travelling
+		if (travelling
 				&& !sprite.visible
-				&& Dungeon.level.distance(pos, Dungeon.hero.pos) <= 6){
+				&& Dungeon.level.distance(pos, Dungeon.hero.pos) <= 12){
 			if (state == HUNTING){
 				WandOfBlastWave.BlastWave.blast(pos, 1f, 0xFF0000);
 			} else if (state == INVESTIGATING){

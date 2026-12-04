@@ -173,15 +173,6 @@ public class CrystalMimic extends Mimic {
 		}
 	}
 
-	@Override
-	protected void generatePrize( boolean useDecks ) {
-		//No longer guarantees it's not cursed
-//		for (Item i : items){
-//			i.cursed = false;
-//			i.cursedKnown = true;
-//		}
-	}
-
 	private class Fleeing extends Mob.Fleeing {
 		@Override
 		protected void escaped() {

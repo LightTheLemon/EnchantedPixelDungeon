@@ -60,7 +60,6 @@ public abstract class TargetedSpell extends Spell {
 
 	protected void onSpellused(){
 		RingOfConservation.detachProc( this, 1 );
-		//detach( curUser.belongings.backpack );
 		Invisibility.dispel();
 		updateQuickslot();
 		curUser.spendAndNext( timeToCast() );

@@ -5,8 +5,10 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Flare;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfExperience;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfStrength;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfIdentify;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTransmutation;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
@@ -25,7 +27,8 @@ public class RingOfConservation extends Ring {
     public static void detachProc (Item item, int amount) {
         if (item == null) return;
 
-        if (!(item instanceof PotionOfStrength) || Random.Float() < 0.4)  {
+        //Rare items have a lower chance to proc
+        if (!(item instanceof PotionOfStrength) && !(item instanceof PotionOfExperience) && !(item instanceof ScrollOfTransmutation) || Random.Float() < 0.4)  {
             if (recycleProc()) {
                 //keep the item
             } else if (recycleCurseProc()) {
@@ -46,7 +49,7 @@ public class RingOfConservation extends Ring {
     }
 
     public static float recycleChance(Char target) {
-        return (float) Math.pow(getBuffedBonus(target, Conservation.class), 0.10f) - 0.92f;
+        return (float) Math.pow(getBuffedBonus(target, Conservation.class) + 4, 0.16f) - 1.23f;
     }
     public static float curseChance(Char target) {
         return (getBuffedBonus(target, Conservation.class) * -0.05f) + 0.1f;
@@ -56,10 +59,10 @@ public class RingOfConservation extends Ring {
 
         if ( isIdentified() && !visiblyCursed() ){
             String info = Messages.get(this, "stats",
-                    Messages.decimalFormat("#.##", 100f * ( Math.pow(soloBuffedBonus(), 0.10f) - 0.92f)) );
+                    Messages.decimalFormat("#.##", 100f * ( Math.pow(soloBuffedBonus() + 4, 0.16f) - 1.23f)) );
             if (isEquipped(Dungeon.hero) && soloBuffedBonus() != combinedBuffedBonus(Dungeon.hero)){
                 info += "\n\n" + Messages.get(this, "combined_stats",
-                        Messages.decimalFormat("#.##", 100f * ( Math.pow(combinedBuffedBonus(Dungeon.hero), 0.10f) - 0.92f)));
+                        Messages.decimalFormat("#.##", 100f * ( Math.pow(combinedBuffedBonus(Dungeon.hero) + 4, 0.16f) - 1.23f)));
             }
             return info;
         } else if ( !visiblyCursed() ){
@@ -98,7 +101,7 @@ public class RingOfConservation extends Ring {
     public String upgradeStat1(int level){
         if (cursed) return Messages.decimalFormat("#.##", 100f * ( ((level + 1) / 15f ) - 0.12)) + "%";
 
-        return Messages.decimalFormat("#.##", 100f * ( Math.pow(level + 1, 0.10f) - 0.92f)) + "%";
+        return Messages.decimalFormat("#.##", 100f * ( Math.pow(level + 5, 0.16f) - 1.23f)) + "%";
     }
 
     @Override

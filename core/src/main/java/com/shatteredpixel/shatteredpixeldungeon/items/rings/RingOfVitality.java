@@ -69,7 +69,7 @@ public class RingOfVitality extends Ring {
 
     private void updateTargetHT(){
         if (buff != null && buff.target instanceof Hero){
-            ((Hero) buff.target).updateHT( false );
+            ((Hero) buff.target).updateHT( true );
         }
     }
 
@@ -79,11 +79,11 @@ public class RingOfVitality extends Ring {
     }
 
     public static float HTMultiplier( Char target ){
-        return (float) Math.pow(1.1f, getBuffedBonus(target, Vitality.class));
+        return (float) Math.pow(1.12f, getBuffedBonus(target, Vitality.class));
     }
 
-    public static float HealingMultiplier( Char target ){
-        return (float) Math.pow(1.06f, getBuffedBonus(target, Vitality.class));
+    public static float vitalityScaler(Char target ){
+        return (float) Math.pow(1.10f, getBuffedBonus(target, Vitality.class));
     }
 
     public class Vitality extends RingBuff {

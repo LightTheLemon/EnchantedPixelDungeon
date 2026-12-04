@@ -19,18 +19,18 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>
  */
 
-package com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic;
+package com.shatteredpixel.shatteredpixeldungeon.items.spells;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Transmuting;
-import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfConservation;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.InventoryScroll;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll;
+import com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfAugmentation;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -49,31 +49,20 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Set;
 
-public class ScrollOfMetamorphosis extends Scroll {
+public class Metamorphosis extends Spell {
 	
 	{
-		icon = ItemSpriteSheet.Icons.SCROLL_METAMORPH;
-
-		talentFactor = 2f;
+		image = ItemSpriteSheet.METAMORPHOSIS;
 	}
 
-	protected static boolean identifiedByUse = false;
-	
 	@Override
-	public void doRead() {
-		if (!isKnown()) {
-			identify();
-			curItem = detach(curUser.belongings.backpack);
-			identifiedByUse = true;
-		} else {
-			identifiedByUse = false;
-		}
+	protected void onCast(Hero hero) {
 		GameScene.show(new WndMetamorphChoose());
 	}
+	protected static boolean identifiedByUse = false;
 
 	public static void onMetamorph( Talent oldTalent, Talent newTalent ){
-		if (curItem instanceof ScrollOfMetamorphosis) {
-			((ScrollOfMetamorphosis) curItem).readAnimation();
+		if (curItem instanceof Metamorphosis) {
 			Sample.INSTANCE.play(Assets.Sounds.READ);
 		}
 		curUser.sprite.emitter().start(Speck.factory(Speck.CHANGE), 0.2f, 10);
@@ -87,14 +76,13 @@ public class ScrollOfMetamorphosis extends Scroll {
 	private void confirmCancelation( Window chooseWindow, boolean byID ) {
 		GameScene.show( new WndOptions(new ItemSprite(this),
 				Messages.titleCase(name()),
-				byID ? Messages.get(InventoryScroll.class, "warning") : Messages.get(ScrollOfMetamorphosis.class, "cancel_warn"),
+				byID ? Messages.get(InventoryScroll.class, "warning") : Messages.get(Metamorphosis.class, "cancel_warn"),
 				Messages.get(InventoryScroll.class, "yes"),
 				Messages.get(InventoryScroll.class, "no") ) {
 			@Override
 			protected void onSelect( int index ) {
 				switch (index) {
 					case 0:
-						curUser.spendAndNext( TIME_TO_READ );
 						identifiedByUse = false;
 						chooseWindow.hide();
 						break;
@@ -127,7 +115,7 @@ public class ScrollOfMetamorphosis extends Scroll {
 
 			top = title.bottom() + 2;
 
-			RenderedTextBlock text = PixelScene.renderTextBlock(Messages.get(ScrollOfMetamorphosis.class, "choose_desc"), 6);
+			RenderedTextBlock text = PixelScene.renderTextBlock(Messages.get(Metamorphosis.class, "choose_desc"), 6);
 			text.maxWidth(120);
 			text.setPos(0, top);
 			add(text);
@@ -161,7 +149,7 @@ public class ScrollOfMetamorphosis extends Scroll {
 		public void onBackPressed() {
 
 			if (identifiedByUse){
-				((ScrollOfMetamorphosis)curItem).confirmCancelation(this, true);
+				((Metamorphosis)curItem).confirmCancelation(this, true);
 			} else {
 				super.onBackPressed();
 			}
@@ -200,7 +188,7 @@ public class ScrollOfMetamorphosis extends Scroll {
 		public WndMetamorphReplace(Talent replacing, int tier){
 			super();
 
-			if (!identifiedByUse && curItem instanceof ScrollOfMetamorphosis) {
+			if (!identifiedByUse && curItem instanceof Metamorphosis) {
 
 				RingOfConservation.detachProc(curItem, 1);
 			}
@@ -250,7 +238,7 @@ public class ScrollOfMetamorphosis extends Scroll {
 
 			top = title.bottom() + 2;
 
-			RenderedTextBlock text = PixelScene.renderTextBlock(Messages.get(ScrollOfMetamorphosis.class, "replace_desc"), 6);
+			RenderedTextBlock text = PixelScene.renderTextBlock(Messages.get(Metamorphosis.class, "replace_desc"), 6);
 			text.maxWidth(120);
 			text.setPos(0, top);
 			add(text);
@@ -277,11 +265,38 @@ public class ScrollOfMetamorphosis extends Scroll {
 
 		@Override
 		public void onBackPressed() {
-			if (curItem instanceof ScrollOfMetamorphosis) {
-				((ScrollOfMetamorphosis) curItem).confirmCancelation(this, false);
+			if (curItem instanceof Metamorphosis) {
+				((Metamorphosis) curItem).confirmCancelation(this, false);
 			} else {
 				super.onBackPressed();
 			}
 		}
 	}
+
+	@Override
+	public int value() {
+		return 50 * quantity;
+	}
+
+	@Override
+	public int energyVal() {
+		return 6;
+	}
+
+	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
+
+		{
+			inputs =  new Class[]{StoneOfAugmentation.class};
+			inQuantity = new int[]{1};
+
+			cost = 4;
+
+			output = Metamorphosis.class;
+			outQuantity = 1;
+		}
+
+	}
+
+
+
 }

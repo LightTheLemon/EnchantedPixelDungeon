@@ -29,7 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfConservation;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ExoticScroll;
+import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfVitality;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -41,7 +41,7 @@ import java.util.ArrayList;
 public class ScrollOfPsionicBlast extends Scroll {
 	
 	{
-		icon = ItemSpriteSheet.Icons.SCROLL_PSIBLAST;
+		icon = ItemSpriteSheet.Icons.SCROLL_BLAST;
 	}
 	
 	@Override
@@ -72,9 +72,10 @@ public class ScrollOfPsionicBlast extends Scroll {
 		}
 
 		//Lowers with the number of targets and as well as percentage of remaining health
-		curUser.damage(Math.max(1, Math.round(curUser.HT*(0.50f)
-				* (float)Math.pow(0.95, targets.size())
-				* 0.5f * (curUser.HP / curUser.HT) + 0.5f) ), this);
+		curUser.damage((int) (Math.max(1, Math.round(curUser.HT*(0.50f)
+                        * (float)Math.pow(0.95, targets.size())
+                        * 0.5f * (curUser.HP / curUser.HT) + 0.5f) )
+                        / RingOfVitality.vitalityScaler(curUser)), this);
 		if (curUser.isAlive()) {
 			Buff.prolong(curUser, Blindness.class, Blindness.DURATION);
 			Buff.prolong(curUser, Weakness.class, Weakness.DURATION);

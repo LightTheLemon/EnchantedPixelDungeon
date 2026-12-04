@@ -502,10 +502,6 @@ public abstract class Char extends Actor {
 					effectiveDamage *= 1.33f;
 				}
 
-				if (enemy.buff(Frost.class) != null) {
-					effectiveDamage *= 1.33f;
-				}
-
 				if (this != Dungeon.hero && HailMary.damageMultiplier() != 1) {
 					effectiveDamage *= HailMary.damageMultiplier();
 				}
