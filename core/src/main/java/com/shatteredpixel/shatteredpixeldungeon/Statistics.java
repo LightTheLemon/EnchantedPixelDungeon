@@ -53,7 +53,7 @@ public class Statistics {
 	public static int[] questScores = new int[5];
 	public static int totalQuestScore;
 	public static float winMultiplier;
-	public static float chalMultiplier;
+	public static float diffMultiplier;
 	public static int totalScore;
 
 	//used for hero unlock badges
@@ -100,7 +100,7 @@ public class Statistics {
 		questScores     = new int[5];
 		totalQuestScore = 0;
 		winMultiplier   = 1;
-		chalMultiplier  = 1;
+		diffMultiplier = 1;
 		totalScore      = 0;
 		
 		upgradesUsed    = 0;
@@ -144,7 +144,7 @@ public class Statistics {
 	private static final String QUEST_SCORES	= "quest_scores";
 	private static final String TOT_QUEST		= "tot_quest";
 	private static final String WIN_MULT		= "win_mult";
-	private static final String CHAL_MULT		= "chal_mult";
+	private static final String DIFF_MULT       = "diff_mult";
 	private static final String TOTAL_SCORE		= "total_score";
 	
 	private static final String UPGRADES	= "upgradesUsed";
@@ -192,7 +192,7 @@ public class Statistics {
 		bundle.put( QUEST_SCORES,questScores );
 		bundle.put( TOT_QUEST,   totalQuestScore );
 		bundle.put( WIN_MULT,    winMultiplier );
-		bundle.put( CHAL_MULT,   chalMultiplier );
+		bundle.put( DIFF_MULT, diffMultiplier);
 		bundle.put( TOTAL_SCORE, totalScore );
 		
 		bundle.put( UPGRADES,   upgradesUsed );
@@ -247,7 +247,7 @@ public class Statistics {
 		else                                questScores = new int[5];
 		totalQuestScore = bundle.getInt( TOT_QUEST );
 		winMultiplier   = bundle.getFloat( WIN_MULT );
-		chalMultiplier  = bundle.getFloat( CHAL_MULT );
+		diffMultiplier = bundle.getFloat(DIFF_MULT);
 		totalScore      = bundle.getInt( TOTAL_SCORE );
 		
 		upgradesUsed    = bundle.getInt( UPGRADES );

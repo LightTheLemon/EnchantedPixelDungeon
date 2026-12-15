@@ -92,8 +92,6 @@ public class RingOfElements extends Ring {
 
 	public String upgradeStat2(int level){
 		if (cursed && cursedKnown) level = Math.min(-1, level-3);
-		GLog.i("buffed bonus: " + getBuffedBonus(Dungeon.hero, Elements.class));
-		GLog.i("level: " + level);
 		return Messages.decimalFormat("#.##", 100 * Math.pow( 0.3f * (level + 1), 1.16f)) + "%";
 	}
 	

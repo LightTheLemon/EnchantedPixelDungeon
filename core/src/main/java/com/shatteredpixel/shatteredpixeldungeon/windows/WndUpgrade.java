@@ -31,6 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfConservation;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.MagicalInfusion;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.OldMagicalInfusion;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Greatshield;
@@ -370,7 +371,7 @@ public class WndUpgrade extends Window {
 		}
 
 		// various messages relating to enchantments and curses
-		if (!(upgrader instanceof MagicalInfusion)) {
+		if (!(upgrader instanceof OldMagicalInfusion)) {
 
 			if ((toUpgrade instanceof Weapon && ((Weapon) toUpgrade).hasGoodEnchant())
 					|| (toUpgrade instanceof Armor && ((Armor) toUpgrade).hasGoodGlyph())) {
@@ -448,7 +449,7 @@ public class WndUpgrade extends Window {
 					upgraded = ((ScrollOfUpgrade) upgrader).upgradeItem(toUpgrade);
 					Sample.INSTANCE.play( Assets.Sounds.READ );
 				} else if (upgrader instanceof MagicalInfusion){
-					((MagicalInfusion) upgrader).useAnimation();
+					((ScrollOfUpgrade) upgrader).readAnimation();
 					upgraded = ((MagicalInfusion) upgrader).upgradeItem(toUpgrade);
 				}
 
@@ -491,8 +492,8 @@ public class WndUpgrade extends Window {
 				hide();
 				if (upgrader instanceof ScrollOfUpgrade) {
 					((ScrollOfUpgrade) upgrader).reShowSelector(force);
-				} else if (upgrader instanceof MagicalInfusion){
-					((MagicalInfusion)upgrader).reShowSelector();
+				} else if (upgrader instanceof OldMagicalInfusion){
+					((OldMagicalInfusion)upgrader).reShowSelector();
 				}
 			}
 
@@ -524,16 +525,16 @@ public class WndUpgrade extends Window {
 		super.onBackPressed();
 		if (upgrader instanceof ScrollOfUpgrade) {
 			((ScrollOfUpgrade) upgrader).reShowSelector(force);
-		} else if (upgrader instanceof MagicalInfusion){
-			((MagicalInfusion)upgrader).reShowSelector();
+		} else if (upgrader instanceof OldMagicalInfusion){
+			((OldMagicalInfusion)upgrader).reShowSelector();
 		}
 	}
 
 	public WndBag.ItemSelector getItemSelector(){
 		if (upgrader instanceof ScrollOfUpgrade) {
 			return ((ScrollOfUpgrade) upgrader).getSelector(force);
-		} else if (upgrader instanceof MagicalInfusion){
-			return ((MagicalInfusion)upgrader).getSelector();
+		} else if (upgrader instanceof OldMagicalInfusion){
+			return ((OldMagicalInfusion)upgrader).getSelector();
 		}
 		return null;
 	}

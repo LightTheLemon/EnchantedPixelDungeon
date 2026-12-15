@@ -74,6 +74,8 @@ public class RingOfConservation extends Ring {
     public static boolean recycleProc() {
         if ( Random.Float() < RingOfConservation.recycleChance(Dungeon.hero) ) {
 
+            System.out.println("RingOfConservation.recycleChance(Dungeon.hero)" + RingOfConservation.recycleChance(Dungeon.hero));
+
             GLog.p(Messages.get(RingOfConservation.class, "conservation_proc"));
             new Flare(6, 32).color(0x00E626, true).show(Dungeon.hero.sprite, 2f);
             Sample.INSTANCE.play( Assets.Sounds.TELEPORT );

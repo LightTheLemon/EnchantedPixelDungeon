@@ -30,8 +30,7 @@ public class Covert extends Weapon.Enchantment {
     @Override
     public String enchantUpgradeStat1(int level) {
 
-        float bonus = Weapon.Enchantment.genericProcChanceMultiplier(Dungeon.hero);
-        float finalDuration = ((Invisibility.DURATION - 18) / 2) + (level * 2f)  * bonus;
+        float finalDuration = ((Invisibility.DURATION - 18) / 2) + (level * 2f)  * Weapon.Enchantment.genericProcChanceMultiplier(Dungeon.hero);
 
         return Messages.decimalFormat("#.##", finalDuration );
     }

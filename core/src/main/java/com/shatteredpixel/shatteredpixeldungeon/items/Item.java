@@ -637,6 +637,7 @@ public class Item implements Bundlable {
 		@Override
 		public Item brew(ArrayList<Item> ingredients) {
 			ingredients.get(0).identify();
+			((AlchemyScene) ShatteredPixelDungeon.scene()).showIdentify(ingredients.get(0));
 			return ingredients.get(0).duplicate().quantity(0);
 		}
 

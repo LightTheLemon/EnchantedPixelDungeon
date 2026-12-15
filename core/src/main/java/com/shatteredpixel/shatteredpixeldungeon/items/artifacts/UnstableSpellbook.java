@@ -140,7 +140,7 @@ public class UnstableSpellbook extends Artifact {
 				//reduce the frequency of these scrolls
 				||((thisScroll instanceof ScrollOfIdentify ||
 				thisScroll instanceof ScrollOfRemoveCurse ||
-				thisScroll instanceof ScrollOfTransmutation) && Random.Int(3) == 0));
+				thisScroll instanceof ScrollOfTransmutation) && Random.Int(4) == 0));
 
 		thisScroll.anonymize();
 		curItem = thisScroll;
@@ -218,11 +218,7 @@ public class UnstableSpellbook extends Artifact {
 
 		if (isEquipped(Dungeon.hero)) {
 
-			desc += " The next scroll the Spellbook will use will be the _" + Messages.get(nextScroll, "name") + "._";
-//			if (nextScroll.isIdentified()) {
-//			} else {
-//				desc += " You have no idea what scroll the Spellbook will use next!";
-//			}
+			desc += " The next scroll will be a _" + Messages.get(nextScroll, "name") + "._";
 
 			if (cursed) {
 				desc += "\n\n" + Messages.get(this, "desc_cursed");
@@ -240,16 +236,19 @@ public class UnstableSpellbook extends Artifact {
 	}
 
 	private static final String SCROLLS =   "scrolls";
+	private static final String NEXT_SCROLL = "next_scroll";
 
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle(bundle);
 		bundle.put( SCROLLS, scrolls.toArray(new Class[scrolls.size()]) );
+		bundle.put( NEXT_SCROLL, nextScroll );
 	}
 
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle(bundle);
+		nextScroll = (Scroll) bundle.get( NEXT_SCROLL );
 		scrolls.clear();
 		if (bundle.contains(SCROLLS) && bundle.getClassArray(SCROLLS) != null) {
 			for (Class<?> scroll : bundle.getClassArray(SCROLLS)) {

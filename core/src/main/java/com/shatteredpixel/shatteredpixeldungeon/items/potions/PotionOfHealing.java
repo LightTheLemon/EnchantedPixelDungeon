@@ -198,7 +198,6 @@ public class PotionOfHealing extends Potion {
 		Buff.detach( ch, Vulnerable.class );
 		Buff.detach( ch, Bleeding.class );
 		Buff.detach( ch, Blindness.class );
-		Buff.detach( ch, Drowsy.class );
 		Buff.detach( ch, Slow.class );
 		Buff.detach( ch, Vertigo.class);
 		Buff.detach( ch, Ooze.class );

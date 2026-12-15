@@ -45,6 +45,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bless;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Charm;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Combo;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Drowsy;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Foresight;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GreaterHaste;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HeroDisguise;
@@ -498,12 +499,15 @@ public class Hero extends Char {
 		}
 
 		float bonus = Weapon.Enchantment.genericProcChanceMultiplier(Dungeon.hero);
-		if (wep != null && wep.enchantment instanceof Covert  && attackTarget.HP <= 0) {
-			float finalDuration = ((Invisibility.DURATION - 16) / 2) + (wep.buffedLvl() * 2f)  * bonus;
+		if (wep != null && wep.enchantment instanceof Covert && attackTarget.HP <= 0) {
+			float finalDuration = (((Invisibility.DURATION - 16) / 2) + (wep.buffedLvl() * 2f)) * bonus;
 			Buff.prolong( this, Invisibility.class, finalDuration);
 		}
-		if (belongings.getItem(SpiritBow.class) != null && belongings.getItem(SpiritBow.class).enchantment != null && belongings.getItem(SpiritBow.class).enchantment instanceof Covert) {
-			float finalDuration = ((Invisibility.DURATION - 16) / 2) + (wep.buffedLvl() * 2f)  * bonus;
+		SpiritBow sb = belongings.getItem(SpiritBow.class);
+		if (wep != null && sb != null && sb.enchantment instanceof Covert && attackTarget.HP <= 0) {
+			float finalDuration = (((Invisibility.DURATION - 16) / 2) + (wep.buffedLvl() * 2f)) * bonus;
+			System.out.println("bonus: " + bonus);
+			System.out.println("finalDuration: " + finalDuration);
 			Buff.prolong( this, Invisibility.class, finalDuration);
 		}
 
@@ -1385,25 +1389,23 @@ public class Hero extends Char {
 						}
 
 						//1 hunger spent total
-						if (Dungeon.level.map[action.dst] == Terrain.WALL_DECO){
-							//only mine gold in CavesLevel
-							if (Dungeon.level instanceof CavesLevel || Dungeon.depth == 15) {
-								DarkGold gold = new DarkGold();
-								if (gold.doPickUp( Dungeon.hero )) {
-									DarkGold existing = Dungeon.hero.belongings.getItem(DarkGold.class);
-									if (existing != null && existing.quantity()%5 == 0){
-										if (existing.quantity() >= 40) {
-											GLog.p(Messages.get(DarkGold.class, "you_now_have", existing.quantity()));
-										} else {
-											GLog.i(Messages.get(DarkGold.class, "you_now_have", existing.quantity()));
-										}
+						//only mine gold in CavesLevel
+						if (Dungeon.level.map[action.dst] == Terrain.WALL_DECO && (Dungeon.level instanceof CavesLevel || Dungeon.depth == 15)){
+							DarkGold gold = new DarkGold();
+							if (gold.doPickUp( Dungeon.hero )) {
+								DarkGold existing = Dungeon.hero.belongings.getItem(DarkGold.class);
+								if (existing != null && existing.quantity()%5 == 0){
+									if (existing.quantity() >= 40) {
+										GLog.p(Messages.get(DarkGold.class, "you_now_have", existing.quantity()));
+									} else {
+										GLog.i(Messages.get(DarkGold.class, "you_now_have", existing.quantity()));
 									}
-									spend(-Actor.TICK); //picking up the gold doesn't spend a turn here
-								} else {
-									Dungeon.level.drop( gold, pos ).sprite.drop();
 								}
-								CellEmitter.center( action.dst ).burst( Speck.factory( Speck.STAR ), 5 );
+								spend(-Actor.TICK); //picking up the gold doesn't spend a turn here
+							} else {
+								Dungeon.level.drop( gold, pos ).sprite.drop();
 							}
+							CellEmitter.center( action.dst ).burst( Speck.factory( Speck.STAR ), 5 );
 
 							if (Dungeon.depth < 16 && Dungeon.depth > 10) {
 								PixelScene.shake(0.5f, 0.5f);
@@ -1413,13 +1415,12 @@ public class Hero extends Char {
 								PixelScene.shake(0.5f, 0.5f);
 								Sample.INSTANCE.play( Assets.Sounds.MINE );
 								Level.set( action.dst, Terrain.EMPTY );
-
 							}
 
 							//mining gold doesn't break crystals
 							crystalAdjacent = false;
 
-						} else if (Dungeon.level.map[action.dst] == Terrain.WALL){
+						} else if (Dungeon.level.map[action.dst] == Terrain.WALL || Dungeon.level.map[action.dst] == Terrain.WALL_DECO){
 
 							boolean canMine = true;
 
@@ -1559,7 +1560,8 @@ public class Hero extends Char {
 			return false;
 
 		} else if (flying) {
-			GLog.w( Messages.get("You can't descend while flying!") );
+			//TODO: should be only DESCENDING not ascending
+			GLog.w( Messages.get(this,"cant_descend") );
 			return false;
 
 		} else if (!Dungeon.level.locked && transition != null && transition.inside(pos)) {
@@ -1769,10 +1771,10 @@ public class Hero extends Char {
 			interrupt();
 		}
 
-/*		if (this.buff(Drowsy.class) != null){
+		if (this.buff(Drowsy.class) != null && dmg > 1){
 			Buff.detach(this, Drowsy.class);
 			GLog.w( Messages.get(this, "pain_resist") );
-		}*/
+		}
 
 		//temporarily assign to a float to avoid rounding a bunch
 		float damage = dmg;
@@ -2567,7 +2569,7 @@ public class Hero extends Char {
 		Weapon weapon = belongings.getItem(Weapon.class);
 		float bonus = Weapon.Enchantment.genericProcChanceMultiplier(Dungeon.hero);
 		if (weapon != null && weapon.enchantment instanceof Covert && attackTarget.HP <= 0) {
-			float finalDuration = ((Invisibility.DURATION - 16) / 2) + (weapon.buffedLvl() * 2f)  * bonus;
+			float finalDuration = (((Invisibility.DURATION - 16) / 2) + (weapon.buffedLvl() * 2f)) * bonus;
 			Buff.prolong( this, Invisibility.class, finalDuration);
 		}
 

@@ -245,13 +245,13 @@ public enum Rankings {
 
 		}
 
-		Statistics.chalMultiplier = (float)Math.pow(1.95, Dungeon.difficulty     );
-		Statistics.chalMultiplier = Math.round(Statistics.chalMultiplier*20f)/20f;
+		Statistics.diffMultiplier = (float)Math.pow(2.7, Dungeon.difficulty - 1     );
+		Statistics.diffMultiplier = Math.round(Statistics.diffMultiplier *20f)/20f;
 
 		Statistics.totalScore = Statistics.progressScore + Statistics.treasureScore + Statistics.exploreScore
 					+ Statistics.totalBossScore + Statistics.totalQuestScore;
 
-		Statistics.totalScore *= Statistics.winMultiplier * Statistics.chalMultiplier;
+		Statistics.totalScore *= Statistics.winMultiplier * Statistics.diffMultiplier;
 
 		return Statistics.totalScore;
 	}

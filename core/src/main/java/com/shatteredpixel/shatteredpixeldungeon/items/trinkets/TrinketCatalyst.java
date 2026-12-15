@@ -116,7 +116,7 @@ public class TrinketCatalyst extends Item {
 
 		@Override
 		public int cost(ArrayList<Item> ingredients) {
-			return 6;
+			return 4;
 		}
 
 		@Override

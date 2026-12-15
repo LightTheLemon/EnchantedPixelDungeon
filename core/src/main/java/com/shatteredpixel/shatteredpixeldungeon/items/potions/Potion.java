@@ -216,9 +216,6 @@ public class Potion extends Item {
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
-		if (quantity() == 1) {
-			actions.add( AC_DROP_ALL);
-		}
 		actions.add( AC_DRINK );
 		return actions;
 	}

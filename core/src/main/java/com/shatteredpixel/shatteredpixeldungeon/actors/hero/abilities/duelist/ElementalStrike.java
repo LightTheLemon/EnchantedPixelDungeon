@@ -59,6 +59,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.Berry;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.WondrousResin;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.CursedWand;
@@ -79,7 +80,9 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blocki
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blooming;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Chilling;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Corrupting;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Covert;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Crystal;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Culinary;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Elastic;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Eldritch;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Grim;
@@ -184,8 +187,8 @@ public class ElementalStrike extends ArmorAbility {
 
 		KindOfWeapon w = hero.belongings.weapon();
 		Weapon.Enchantment enchantment = null;
-		if (w instanceof MeleeWeapon) {
-			enchantment = ((MeleeWeapon) w).enchantment;
+		if (w instanceof Weapon) {
+			enchantment = ((Weapon) w).enchantment;
 		}
 		Class<?extends Weapon.Enchantment> enchCls = null;
 		if (enchantment != null){
@@ -467,14 +470,32 @@ public class ElementalStrike extends ArmorAbility {
 			}
 
 		//*** Lucky ***
-		} else if (ench instanceof Lucky){
-			for (Char ch : affected){
+		} else if (ench instanceof Lucky) {
+			for (Char ch : affected) {
 				if (ch.alignment == Char.Alignment.ENEMY
-						&& Random.Float() < 0.125f*powerMulti
+						&& Random.Float() < 0.125f * powerMulti
 						&& ch.buff(ElementalStrikeLuckyTracker.class) == null) {
 					Dungeon.level.drop(Lucky.genLoot(), ch.pos).sprite.drop();
 					Lucky.showFlare(ch.sprite);
 					Buff.affect(ch, ElementalStrikeLuckyTracker.class);
+				}
+			}
+
+		//*** Covert ***
+		} else if (ench instanceof Covert) {
+			for (Char ch : affected) {
+				if (ch.alignment == Char.Alignment.ENEMY && ch.HP <= 0) {
+					Buff.affect(hero, Invisibility.class, 4 * powerMulti);
+				}
+			}
+
+		//*** Culinary ***
+		} else if (ench instanceof Culinary) {
+			for (Char ch : affected) {
+				if (ch.alignment == Char.Alignment.ENEMY
+						&& Random.Float() < 0.125f * powerMulti) {
+					Dungeon.level.drop(new Berry(), ch.pos).sprite.drop();
+					Culinary.showFlare(ch.sprite);
 				}
 			}
 
@@ -658,8 +679,8 @@ public class ElementalStrike extends ArmorAbility {
 		String desc = Messages.get(this, "desc");
 		if (Game.scene() instanceof GameScene){
 			KindOfWeapon w = Dungeon.hero.belongings.weapon();
-			if (w instanceof MeleeWeapon && ((MeleeWeapon) w).enchantment != null){
-				desc += "\n\n" + Messages.get(((MeleeWeapon) w).enchantment, "elestrike_desc");
+			if (w instanceof Weapon && ((Weapon) w).enchantment != null){
+				desc += "\n\n" + Messages.get(((Weapon) w).enchantment, "elestrike_desc");
 			} else {
 				desc += "\n\n" + Messages.get(this, "generic_desc");
 			}

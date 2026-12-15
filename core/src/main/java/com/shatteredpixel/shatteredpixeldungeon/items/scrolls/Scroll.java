@@ -504,13 +504,13 @@ public abstract class Scroll extends Item {
 
 		@Override
 		public int cost(ArrayList<Item> ingredients) {
-			int cost = 3;
+			int cost = 4;
 
 			for (Item i : ingredients){
 				if (i instanceof StoneOfEnchantment) {
-					cost += 7;
+					cost += 8;
 				} else if (i instanceof StoneOfAugmentation) {
-					cost += 3;
+					cost += 2;
 				}
 			}
 

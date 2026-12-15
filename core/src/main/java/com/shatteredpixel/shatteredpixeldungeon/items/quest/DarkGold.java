@@ -45,6 +45,6 @@ public class DarkGold extends Item {
 
 	@Override
 	public int value() {
-		return 25 * quantity;
+		return 20 * quantity;
 	}
 }
